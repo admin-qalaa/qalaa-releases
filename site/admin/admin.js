@@ -13,7 +13,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* */ } } };
-  const S = { lang: store.get('qalaa.admin.lang', 'ar'), view: 'loading', tab: 'reports', staff: null, user: null, showClosed: false, reports: null, customers: null, custQ: '', keys: null, keyQ: '', grants: null, team: null, loading: false, enroll: null, factorId: null };
+  const S = { lang: store.get('qalaa.admin.lang', 'ar'), view: 'loading', tab: 'reports', staff: null, user: null, showClosed: false, reports: null, customers: null, custQ: '', keys: null, keyQ: '', grants: null, payments: null, team: null, loading: false, enroll: null, factorId: null };
   const L = (ar, en) => (S.lang === 'ar' ? ar : en);
   const isOwner = () => S.staff && S.staff.role === 'owner';
   const fmtDate = (t) => { if (!t) return ''; try { return new Date(t).toLocaleDateString(S.lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); } catch { return ''; } };
@@ -64,6 +64,7 @@
       [/not a customer email/i, 'هذا الإيميل مو لعميل عندنا.', 'This email does not belong to a customer.'],
       [/write the message/i, 'اكتب الرسالة أول.', 'Write the message first.'],
       [/not in the log/i, 'هذا المفتاح مو في السجل.', 'This key is not in the log.'],
+      [/could not find the function.*payments|schema cache.*payments/i, 'قاعدة البيانات تحتاج تحديث الدفع: شغّل ملف qalaa-1.0.24-pay.sql في Supabase.', 'The database needs qalaa-1.0.24-pay.sql run in Supabase.'],
       [/could not find the function|schema cache/i, 'قاعدة البيانات تحتاج تحديث: شغّل ملف qalaa-1.0.22.sql في Supabase.', 'The database needs qalaa-1.0.22.sql run in Supabase.'],
       [/failed to fetch|network|load failed/i, 'ما فيه اتصال بالإنترنت.', 'No internet connection.'],
       [/mfa|factor/i, 'مشكلة في التحقق بخطوتين: ' + m, 'Two-step problem: ' + m],
@@ -154,13 +155,14 @@
     ['customers', 'users', L('العملاء', 'Customers')],
     ['keys', 'key', L('المفاتيح', 'Keys')],
     ['grants', 'star', L('سجل Pro', 'Pro log')],
+    ['payments', 'check', L('المدفوعات', 'Payments')],
     ...(isOwner() ? [['team', 'team', L('الفريق', 'Team')]] : []),
     ['me', 'me', L('حسابي', 'Account')],
   ];
   function mainView() {
     const role = isOwner() ? L('مالك', 'Owner') : L('خدمة العملاء', 'Support');
     const open = (S.reports || []).filter((r) => r.status === 'open').length;
-    const page = { reports: reportsPage, customers: customersPage, keys: keysPage, grants: grantsPage, team: teamPage, me: mePage }[S.tab] || reportsPage;
+    const page = { reports: reportsPage, customers: customersPage, keys: keysPage, grants: grantsPage, payments: paymentsPage, team: teamPage, me: mePage }[S.tab] || reportsPage;
     return `<div class="shell"><aside class="side">
       <div class="brand"><div class="logo"></div><div><b>${L('إدارة قلعة', 'Qalaa admin')}</b><div class="dim">${esc(S.staff.name || '')} · ${role}</div></div></div>
       ${TABS().map(([k, ic, n]) => `<button class="nav ${S.tab === k ? 'on' : ''}" data-tab="${k}">${icon(ic)}<span>${n}</span>${k === 'reports' && open ? `<span class="count">${open}</span>` : ''}</button>`).join('')}
@@ -223,6 +225,22 @@
           <td>${k.revoked ? `<span class="tag red">${L('ملغي', 'Cancelled')}</span>` : expired ? `<span class="tag">${L('منتهي', 'Ended')}</span>` : `<span class="tag green">${L('شغال', 'Active')}</span>`}</td>
           <td><div class="row">${can ? `<button class="btn sm ${k.revoked ? '' : 'stop'}" data-key="${esc(k.key_id)}" data-undo="${k.revoked ? 1 : 0}" data-buyer="${esc(k.buyer || '')}">${k.revoked ? L('رجّعه', 'Restore') : L('ألغِ', 'Cancel')}</button>` : ''}${k.bound_at ? `<button class="btn sm" data-unbind="${esc(k.key_id)}" data-buyer="${esc(k.buyer || '')}" title="${L('يقدر يفعّله على حساب ثاني', 'Lets them use it on another account')}">${L('فك الربط', 'Unbind')}</button>` : ''}</div></td></tr>`; }).join('')}
       </tbody></table></div>` : loadingOr(L('ما فيه مفاتيح.', 'No keys.'))}`;
+  }
+
+  // 1.0.24: payments from Moyasar (qalaa-1.0.24-pay.sql). Read only: refunds are done in the Moyasar dashboard.
+  function paymentsPage() {
+    const list = S.payments || [];
+    const paid = list.filter((p) => p.status === 'paid' && p.live);
+    const sum = paid.reduce((a, p) => a + (p.amount || 0), 0) / 100;
+    return `${head(L('المدفوعات', 'Payments'))}<div class="dim">${L('كل دفعة من ميسر وكم أضافت Pro. الاسترجاع يكون من لوحة ميسر، وPro ينشال لحاله.', 'Every Moyasar payment and the Pro it added. Refunds are made in the Moyasar dashboard; Pro is taken back by itself.')}</div>
+      ${list.length ? `<div class="dim" style="margin-top:8px">${L('المجموع الحقيقي (بدون التجربة والمسترجع)', 'Real total (no test, no refunds)')}: <b>${esc(sum)} ${L('ر.س', 'SAR')}</b></div>
+      <div class="tablewrap"><table><thead><tr><th>${L('العميل', 'Customer')}</th><th>${L('الباقة', 'Plan')}</th><th>${L('المبلغ', 'Amount')}</th><th>${L('Pro إلى', 'Pro until')}</th><th>${L('الحالة', 'Status')}</th><th>${L('متى', 'When')}</th></tr></thead><tbody>
+        ${list.map((p) => `<tr><td><b dir="auto">${esc(p.name || '?')}</b><div class="dim mono">${esc(p.cid || '')} ${esc(p.email || '')}</div><div class="dim mono">${esc(p.payment_id)}</div></td>
+          <td>${p.plan === 'week' ? L('أسبوعي', 'Weekly') : L('شهري', 'Monthly')}</td><td>${esc((p.amount || 0) / 100)} ${L('ر.س', 'SAR')}${p.method ? `<div class="dim">${esc(p.method)}</div>` : ''}</td>
+          <td>${p.until ? fmtDate(p.until) : '-'}</td>
+          <td>${p.status === 'refunded' ? `<span class="tag red">${L('مسترجع', 'Refunded')}</span>` : `<span class="tag gold">${L('مدفوع', 'Paid')}</span>`}${p.live ? '' : ` <span class="tag torch">${L('تجربة', 'Test')}</span>`}</td>
+          <td>${fmtTime(p.created_at)}</td></tr>`).join('')}
+      </tbody></table></div>` : loadingOr(L('ما فيه مدفوعات للحين.', 'No payments yet.'))}`;
   }
 
   function grantsPage() {
@@ -350,6 +368,7 @@
       if (S.tab === 'reports' || !S.reports) S.reports = await rpc('qalaa_reports_list', { p_open: !S.showClosed });
       if (S.tab === 'keys') S.keys = await rpc('qalaa_key_log_list', { p_limit: 1000 });
       if (S.tab === 'grants') S.grants = await rpc('qalaa_pro_grants_list', { p_limit: 300 });
+      if (S.tab === 'payments') S.payments = await rpc('qalaa_payments_list', { p_limit: 300 });
       if (S.tab === 'team' && isOwner()) S.team = await rpc('qalaa_staff_list');
       if (S.tab === 'customers' && S.custQ) S.customers = await rpc('qalaa_customer_find', { p_q: S.custQ });
     } catch (e) { toast(errText(e), 'err'); if (/team only|owners only/i.test(String(e.message))) route(); }
