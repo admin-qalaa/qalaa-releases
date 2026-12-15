@@ -68,7 +68,7 @@ input:focus { outline:2px solid var(--torch); outline-offset:1px; border-color:t
 <button class="lang" id="lang" type="button">English</button>
 </div></header>
 <main class="wrap"><div class="card">
-<section class="state on" id="s-ok"><svg class="mark ok" viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="45"/><path class="tick" d="M30 52l13 13 27-29"/></svg><div data-l="ar" dir="rtl"><h1>تم الدفع، شكرًا لك!</h1><p>ارجع لبرنامج قلعة، واشتراك Pro يتفعّل لحاله خلال ثواني.</p><p class="hint">إذا ما ظهر، اضغط "تحقق من الدفع" في صفحة الخطة والاشتراك.</p></div><div data-l="en" dir="ltr"><h1>Payment done, thank you!</h1><p>Go back to the Qalaa app. Pro turns on by itself in a few seconds.</p><p class="hint">If it does not, press "Check payment" on the Plan page.</p></div></section>
+<section class="state on" id="s-ok"><svg class="mark ok" viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="45"/><path class="tick" d="M30 52l13 13 27-29"/></svg><div data-l="ar" dir="rtl"><h1>شكرًا لك!</h1><p>ارجع لبرنامج قلعة. إذا تم الدفع، اشتراك Pro يتفعّل لحاله خلال ثواني.</p><p class="hint">إذا ما ظهر، اضغط "تحقق من الدفع" في صفحة الخطة والاشتراك.</p></div><div data-l="en" dir="ltr"><h1>Thank you!</h1><p>Go back to the Qalaa app. If the payment went through, Pro turns on by itself in a few seconds.</p><p class="hint">If it does not, press "Check payment" on the Plan page.</p></div></section>
 <section class="state" id="s-bad"><svg class="mark bad" viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="45"/><path class="x" d="M36 36l28 28M64 36L36 64"/></svg><div data-l="ar" dir="rtl"><h1>ما تم الدفع</h1><p>ما انخصم منك شيء. ارجع للبرنامج وجرّب مرة ثانية، أو جرّب بطاقة ثانية.</p></div><div data-l="en" dir="ltr"><h1>The payment did not go through</h1><p>Nothing was charged. Go back to the app and try again, or try another card.</p></div></section>
 <section class="state" id="s-back"><svg class="mark wait" viewBox="0 0 100 100" aria-hidden="true"><circle class="ring" cx="50" cy="50" r="45"/></svg><div data-l="ar" dir="rtl"><h1>ألغيت الدفع</h1><p>ما انخصم منك شيء. تقدر تشترك أي وقت من صفحة الخطة والاشتراك في قلعة.</p></div><div data-l="en" dir="ltr"><h1>You left the payment</h1><p>Nothing was charged. You can subscribe any time from the Plan page in Qalaa.</p></div></section>
 <p style="margin-top:22px"><div data-l="ar" dir="rtl"><a href="mailto:support@qalaa.org">تحتاج مساعدة؟ support@qalaa.org</a></div><div data-l="en" dir="ltr"><a href="mailto:support@qalaa.org">Need help? support@qalaa.org</a></div></p>
@@ -82,7 +82,7 @@ input:focus { outline:2px solid var(--torch); outline-offset:1px; border-color:t
 function L(l){r.lang=l;r.dir=l==="en"?"ltr":"rtl";lb.textContent=l==="en"?"العربية":"English";document.title=(l==="en"?"Payment":"الدفع")+" | Qalaa";try{localStorage.setItem("qalaa-lang",l)}catch(e){}}
 var sv="ar";try{sv=localStorage.getItem("qalaa-lang")||"ar"}catch(e){}L(sv);
 lb.addEventListener("click",function(){L(r.lang==="en"?"ar":"en")});
-// Only shows a message. Pro is added by the server after it checks the payment with Moyasar, never by this page.
+// Only shows a message. Pro is added by the server after it checks the payment with the gateway, never by this page.
 var q=new URLSearchParams(location.search),st=(q.get("status")||"").toLowerCase();
 var id=q.get("failed")||st==="failed"?"s-bad":q.get("back")?"s-back":"s-ok";
 document.querySelectorAll(".state").forEach(function(e){e.classList.toggle("on",e.id===id)});
