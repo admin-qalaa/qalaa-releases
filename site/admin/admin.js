@@ -227,12 +227,12 @@
       </tbody></table></div>` : loadingOr(L('ما فيه مفاتيح.', 'No keys.'))}`;
   }
 
-  // 1.0.24: payments from Moyasar (qalaa-1.0.24-pay.sql). Read only: refunds are done in the Moyasar dashboard.
+  // 1.0.24: online payments (Paylink; qalaa-1.0.24-pay.sql). Read only.
   function paymentsPage() {
     const list = S.payments || [];
     const paid = list.filter((p) => p.status === 'paid' && p.live);
     const sum = paid.reduce((a, p) => a + (p.amount || 0), 0) / 100;
-    return `${head(L('المدفوعات', 'Payments'))}<div class="dim">${L('كل دفعة من ميسر وكم أضافت Pro. الاسترجاع يكون من لوحة ميسر، وPro ينشال لحاله.', 'Every Moyasar payment and the Pro it added. Refunds are made in the Moyasar dashboard; Pro is taken back by itself.')}</div>
+    return `${head(L('المدفوعات', 'Payments'))}<div class="dim">${L('كل دفعة أونلاين (بيلينك) وكم أضافت Pro. إذا استرجعت لعميل فلوسه، شيل Pro من تبويب العملاء.', 'Every online payment (Paylink) and the Pro it added. If you refund someone, remove their Pro from the Customers tab.')}</div>
       ${list.length ? `<div class="dim" style="margin-top:8px">${L('المجموع الحقيقي (بدون التجربة والمسترجع)', 'Real total (no test, no refunds)')}: <b>${esc(sum)} ${L('ر.س', 'SAR')}</b></div>
       <div class="tablewrap"><table><thead><tr><th>${L('العميل', 'Customer')}</th><th>${L('الباقة', 'Plan')}</th><th>${L('المبلغ', 'Amount')}</th><th>${L('Pro إلى', 'Pro until')}</th><th>${L('الحالة', 'Status')}</th><th>${L('متى', 'When')}</th></tr></thead><tbody>
         ${list.map((p) => `<tr><td><b dir="auto">${esc(p.name || '?')}</b><div class="dim mono">${esc(p.cid || '')} ${esc(p.email || '')}</div><div class="dim mono">${esc(p.payment_id)}</div></td>
