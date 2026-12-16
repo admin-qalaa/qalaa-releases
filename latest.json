@@ -25,6 +25,19 @@
         "en": "🧪 Beta version\n🔌 Minecraft: add extra ports for mods and plugins that need their own port, like Simple Voice Chat (24454 UDP), Geyser for phone players (19132 UDP) and the Dynmap / BlueMap web maps\n🔍 A \"Detect from mod files\" button reads the port from the mod's config by itself\n⚡ Extra ports open in the router automatically with the server port, and with the firewall button\n👋 The home page greets you by name\n🔑 New Pro keys are shorter: QP-XXXXX-XXXXX-XXXXX-XXXXX (old keys keep working)"
       },
       "sig2": "HQ6aWRJZrxB5oYbQX6_pO-XH84-VZDxENRtvR1_-6yy89Vw-heEAxgwrC1Z-K3wHQor9BfO-BxuN-vQfSw9nAw"
+    },
+    {
+      "version": "1.0.23",
+      "platform": "linux-pacman",
+      "url": "https://github.com/MrMoh1430/qalaa-releases/raw/main/Qalaa-1.0.23-x86_64.pkg.tar.zst",
+      "sha256": "370831e94f16bb9d9adcbc20edf1b2484f3466d6c05a3f2976adf19f99618130",
+      "size": 96272144,
+      "date": "2026-12-16T08:41:33.306Z",
+      "notes": {
+        "ar": "🧪 نسخة بيتا (تجريبية)\n🔌 ماينكرافت: تقدر تضيف منافذ (بورتات) زيادة للمودات والإضافات اللي تحتاج منفذ خاص، مثل المحادثة الصوتية Simple Voice Chat (‏24454 UDP) ولاعبين الجوال Geyser (‏19132 UDP) وخرائط الويب Dynmap و BlueMap\n🔍 زر «اكتشف من ملفات المودات» يقرأ المنفذ من إعدادات المود بنفسه\n⚡ المنافذ الإضافية تنفتح في الراوتر تلقائياً مع منفذ السيرفر، وبزر الجدار الناري\n👋 الصفحة الرئيسية ترحب فيك باسمك\n🔑 مفاتيح Pro الجديدة أقصر: QP-XXXXX-XXXXX-XXXXX-XXXXX (القديمة تبقى شغالة)",
+        "en": "🧪 Beta version\n🔌 Minecraft: add extra ports for mods and plugins that need their own port, like Simple Voice Chat (24454 UDP), Geyser for phone players (19132 UDP) and the Dynmap / BlueMap web maps\n🔍 A \"Detect from mod files\" button reads the port from the mod's config by itself\n⚡ Extra ports open in the router automatically with the server port, and with the firewall button\n👋 The home page greets you by name\n🔑 New Pro keys are shorter: QP-XXXXX-XXXXX-XXXXX-XXXXX (old keys keep working)"
+      },
+      "sig2": "62FFhtYjy5-x0tm7FIZfo80sZcVnSHSPXxTmVmFjaWRTNbPyJK9oVHlhJnoUpCM7tWWq4QyPLJCHkQmCThWUAg"
     }
   ]
 }
