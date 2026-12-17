@@ -1,43 +1,43 @@
 {
   "builds": [
     {
-      "version": "1.0.23",
+      "version": "1.0.24",
       "platform": "win32",
-      "url": "https://github.com/MrMoh1430/qalaa-releases/raw/main/Qalaa-Setup-1.0.23.exe",
-      "sha256": "89d37682d20013f2bf59c7b650bc93241c02014fbfa06d67f218c04764c29b35",
-      "size": 100029679,
-      "date": "2026-12-13T11:32:16.782Z",
+      "url": "https://github.com/MrMoh1430/qalaa-releases/raw/main/Qalaa-Setup-1.0.24.exe",
+      "sha256": "1ba042f1b8cab8daef8fe15ed74df8416ffdc8fdc8d5d678b94d7f9118dbec61",
+      "size": 100192784,
+      "date": "2026-12-17T22:09:10.490Z",
       "notes": {
-        "ar": "🧪 نسخة بيتا (تجريبية)\n🔌 ماينكرافت: تقدر تضيف منافذ (بورتات) زيادة للمودات والإضافات اللي تحتاج منفذ خاص، مثل المحادثة الصوتية Simple Voice Chat (‏24454 UDP) ولاعبين الجوال Geyser (‏19132 UDP) وخرائط الويب Dynmap و BlueMap\n🔍 زر «اكتشف من ملفات المودات» يقرأ المنفذ من إعدادات المود بنفسه\n⚡ المنافذ الإضافية تنفتح في الراوتر تلقائياً مع منفذ السيرفر، وبزر الجدار الناري\n👋 الصفحة الرئيسية ترحب فيك باسمك\n🔑 مفاتيح Pro الجديدة أقصر: QP-XXXXX-XXXXX-XXXXX-XXXXX (القديمة تبقى شغالة)",
-        "en": "🧪 Beta version\n🔌 Minecraft: add extra ports for mods and plugins that need their own port, like Simple Voice Chat (24454 UDP), Geyser for phone players (19132 UDP) and the Dynmap / BlueMap web maps\n🔍 A \"Detect from mod files\" button reads the port from the mod's config by itself\n⚡ Extra ports open in the router automatically with the server port, and with the firewall button\n👋 The home page greets you by name\n🔑 New Pro keys are shorter: QP-XXXXX-XXXXX-XXXXX-XXXXX (old keys keep working)"
+        "ar": "🧪 نسخة بيتا (تجريبية)\n👥 الأصدقاء صاروا داخل قلعة: صديقك يكتب رقم العميل حقك ويرسل طلب، وأنت تضغط «قبول» وتختار صلاحيته وسيرفراته\n🌍 سيرفرات أصدقائك تطلع عندك في «سيرفرات أصدقائي» وتشغّلها أو تطفيها من أي مكان، بدون بورتات وبدون رابط لوحة\n🔔 يوصلك إشعار أول ما يجيك طلب صداقة\n🐧 نسخة لـ CachyOS و Arch",
+        "en": "🧪 Beta version\n👥 Friends now live inside Qalaa: your friend types your customer ID and sends a request, you press Accept and pick their role and servers\n🌍 Your friends' servers show up under \"My friends' servers\" and you start or stop them from anywhere, no ports and no panel link\n🔔 You get a notification when a friend request arrives\n🐧 A version for CachyOS and Arch"
       },
-      "sig2": "g7g2bS1lIVDqfdWGhfCyG0OkoaHbHHEqCqFl63k7HnqRShEU60k3ugLD5mLbuSVNckaws89Ge7TGveyAfxyBCw"
+      "sig2": "aB2uphG1IuKV-d3lREmnbVPsFEVJpz47aVxrZY9NQvsslvcgrYC5lPPYUqcDjMdcg2EOIC6pdmeaN3sdI4GLAQ"
     },
     {
-      "version": "1.0.23",
+      "version": "1.0.24",
       "platform": "linux-rpm",
-      "url": "https://github.com/MrMoh1430/qalaa-releases/raw/main/Qalaa-1.0.23.x86_64.rpm",
-      "sha256": "74439499d5f854d30bd6c7f7bc45ffdc82e57c191f8fde4aacb7fa4cc90d2795",
-      "size": 89898353,
-      "date": "2026-12-13T11:35:17.368Z",
+      "url": "https://github.com/MrMoh1430/qalaa-releases/raw/main/Qalaa-1.0.24.x86_64.rpm",
+      "sha256": "da5ab7659b6882494cd4fabd7b4bca243f4f0e088a0e08bd186290da404bcc50",
+      "size": 89946429,
+      "date": "2026-12-17T22:12:45.776Z",
       "notes": {
-        "ar": "🧪 نسخة بيتا (تجريبية)\n🔌 ماينكرافت: تقدر تضيف منافذ (بورتات) زيادة للمودات والإضافات اللي تحتاج منفذ خاص، مثل المحادثة الصوتية Simple Voice Chat (‏24454 UDP) ولاعبين الجوال Geyser (‏19132 UDP) وخرائط الويب Dynmap و BlueMap\n🔍 زر «اكتشف من ملفات المودات» يقرأ المنفذ من إعدادات المود بنفسه\n⚡ المنافذ الإضافية تنفتح في الراوتر تلقائياً مع منفذ السيرفر، وبزر الجدار الناري\n👋 الصفحة الرئيسية ترحب فيك باسمك\n🔑 مفاتيح Pro الجديدة أقصر: QP-XXXXX-XXXXX-XXXXX-XXXXX (القديمة تبقى شغالة)",
-        "en": "🧪 Beta version\n🔌 Minecraft: add extra ports for mods and plugins that need their own port, like Simple Voice Chat (24454 UDP), Geyser for phone players (19132 UDP) and the Dynmap / BlueMap web maps\n🔍 A \"Detect from mod files\" button reads the port from the mod's config by itself\n⚡ Extra ports open in the router automatically with the server port, and with the firewall button\n👋 The home page greets you by name\n🔑 New Pro keys are shorter: QP-XXXXX-XXXXX-XXXXX-XXXXX (old keys keep working)"
+        "ar": "🧪 نسخة بيتا (تجريبية)\n👥 الأصدقاء صاروا داخل قلعة: صديقك يكتب رقم العميل حقك ويرسل طلب، وأنت تضغط «قبول» وتختار صلاحيته وسيرفراته\n🌍 سيرفرات أصدقائك تطلع عندك في «سيرفرات أصدقائي» وتشغّلها أو تطفيها من أي مكان، بدون بورتات وبدون رابط لوحة\n🔔 يوصلك إشعار أول ما يجيك طلب صداقة\n🐧 نسخة لـ CachyOS و Arch",
+        "en": "🧪 Beta version\n👥 Friends now live inside Qalaa: your friend types your customer ID and sends a request, you press Accept and pick their role and servers\n🌍 Your friends' servers show up under \"My friends' servers\" and you start or stop them from anywhere, no ports and no panel link\n🔔 You get a notification when a friend request arrives\n🐧 A version for CachyOS and Arch"
       },
-      "sig2": "HQ6aWRJZrxB5oYbQX6_pO-XH84-VZDxENRtvR1_-6yy89Vw-heEAxgwrC1Z-K3wHQor9BfO-BxuN-vQfSw9nAw"
+      "sig2": "jRb6S9YVmFFSf1DrM5wh0UuHmRqL-1ZUbr2j0CzXgeMu30u9xP2csB0xjwUTdeICPdJtza8wW28mAujz0cgACQ"
     },
     {
-      "version": "1.0.23",
+      "version": "1.0.24",
       "platform": "linux-pacman",
-      "url": "https://github.com/MrMoh1430/qalaa-releases/raw/main/Qalaa-1.0.23-x86_64.pkg.tar.zst",
-      "sha256": "370831e94f16bb9d9adcbc20edf1b2484f3466d6c05a3f2976adf19f99618130",
-      "size": 96272144,
-      "date": "2026-12-16T08:41:33.306Z",
+      "url": "https://github.com/MrMoh1430/qalaa-releases/raw/main/Qalaa-1.0.24-x86_64.pkg.tar.zst",
+      "sha256": "311dc1262dee1bfe7be30545ae799b33eca19ac8d2c27c01111a0f2f77b44de0",
+      "size": 96312223,
+      "date": "2026-12-17T22:12:45.909Z",
       "notes": {
-        "ar": "🧪 نسخة بيتا (تجريبية)\n🔌 ماينكرافت: تقدر تضيف منافذ (بورتات) زيادة للمودات والإضافات اللي تحتاج منفذ خاص، مثل المحادثة الصوتية Simple Voice Chat (‏24454 UDP) ولاعبين الجوال Geyser (‏19132 UDP) وخرائط الويب Dynmap و BlueMap\n🔍 زر «اكتشف من ملفات المودات» يقرأ المنفذ من إعدادات المود بنفسه\n⚡ المنافذ الإضافية تنفتح في الراوتر تلقائياً مع منفذ السيرفر، وبزر الجدار الناري\n👋 الصفحة الرئيسية ترحب فيك باسمك\n🔑 مفاتيح Pro الجديدة أقصر: QP-XXXXX-XXXXX-XXXXX-XXXXX (القديمة تبقى شغالة)",
-        "en": "🧪 Beta version\n🔌 Minecraft: add extra ports for mods and plugins that need their own port, like Simple Voice Chat (24454 UDP), Geyser for phone players (19132 UDP) and the Dynmap / BlueMap web maps\n🔍 A \"Detect from mod files\" button reads the port from the mod's config by itself\n⚡ Extra ports open in the router automatically with the server port, and with the firewall button\n👋 The home page greets you by name\n🔑 New Pro keys are shorter: QP-XXXXX-XXXXX-XXXXX-XXXXX (old keys keep working)"
+        "ar": "🧪 نسخة بيتا (تجريبية)\n👥 الأصدقاء صاروا داخل قلعة: صديقك يكتب رقم العميل حقك ويرسل طلب، وأنت تضغط «قبول» وتختار صلاحيته وسيرفراته\n🌍 سيرفرات أصدقائك تطلع عندك في «سيرفرات أصدقائي» وتشغّلها أو تطفيها من أي مكان، بدون بورتات وبدون رابط لوحة\n🔔 يوصلك إشعار أول ما يجيك طلب صداقة\n🐧 نسخة لـ CachyOS و Arch",
+        "en": "🧪 Beta version\n👥 Friends now live inside Qalaa: your friend types your customer ID and sends a request, you press Accept and pick their role and servers\n🌍 Your friends' servers show up under \"My friends' servers\" and you start or stop them from anywhere, no ports and no panel link\n🔔 You get a notification when a friend request arrives\n🐧 A version for CachyOS and Arch"
       },
-      "sig2": "62FFhtYjy5-x0tm7FIZfo80sZcVnSHSPXxTmVmFjaWRTNbPyJK9oVHlhJnoUpCM7tWWq4QyPLJCHkQmCThWUAg"
+      "sig2": "z0FdhJK7HM4MiDrtNIeEnQCXaJODUpklVnTXe_Vo6NRjCIN7r3R5zIh4Q3mTOKvLVDm7b7yIeJLyR3JjujGjCA"
     }
   ]
 }
