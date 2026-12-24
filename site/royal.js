@@ -4,33 +4,41 @@
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)) }
 
-  /* ---------- the seal and the star lattice ---------- */
+  /* ---------- the seal (a round castle wall seen from above) and the stone behind it ---------- */
   var TAU = Math.PI * 2, uid = 0
   function at(r, a) { return (Math.cos(a) * r).toFixed(1) + ' ' + (Math.sin(a) * r).toFixed(1) }
-  function star(n, k, r, off) {
+  // n merlons standing out from radius r to R
+  function wall(n, r, R) {
     var d = ''
-    for (var i = 0; i < n; i++) d += 'M' + at(r, (i / n) * TAU + (off || 0)) + 'L' + at(r, ((i + k) / n) * TAU + (off || 0))
-    return d
+    for (var i = 0; i < n; i++) {
+      var a = ((i - 0.25) / n) * TAU, m = a + TAU / n / 2
+      d += (i ? 'L' : 'M') + at(R, a) + 'A' + R + ' ' + R + ' 0 0 1 ' + at(R, m) + 'L' + at(r, m) + 'A' + r + ' ' + r + ' 0 0 1 ' + at(r, a + TAU / n)
+    }
+    return d + 'Z'
+  }
+  // n arcs on radius r, each filling part of its slot
+  function arcs(n, r, part, w, o) {
+    var out = ''
+    for (var i = 0; i < n; i++) {
+      var a = ((i + (1 - part) / 2) / n) * TAU
+      out += line('M' + at(r, a) + 'A' + r + ' ' + r + ' 0 0 1 ' + at(r, a + (part / n) * TAU), w, o)
+    }
+    return out
   }
   function line(d, w, o) { return '<path d="' + d + '" pathLength="1" stroke-width="' + w + '" opacity="' + (o || 1) + '"/>' }
   function ring(r, w, o) { return '<circle r="' + r + '" pathLength="1" stroke-width="' + w + '" opacity="' + (o || 1) + '"/>' }
   function disc(r, c) { return '<circle r="' + r + '" fill="' + c + '" stroke="none"/>' }
-  function dots(n, r, s, g) {
-    var out = ''
-    for (var i = 0; i < n; i++) { var p = at(r, (i / n) * TAU).split(' '); out += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + s + '" fill="url(#' + g + ')" stroke="none"/>' }
-    return out
-  }
   function seal() {
     var g = 'sg' + ++uid
     var layer = function (cls, body) { return '<svg class="r ' + cls + '" viewBox="-250 -250 500 500" fill="none" stroke="url(#' + g + ')">' + body + '</svg>' }
     return layer('r1', '<defs><linearGradient id="' + g + '" gradientUnits="userSpaceOnUse" x1="-200" y1="-250" x2="200" y2="250"><stop offset="0" stop-color="#eafff9"/><stop offset=".35" stop-color="#2ee6c0"/><stop offset=".65" stop-color="#0f9d7a"/><stop offset="1" stop-color="#8ff0d6"/></linearGradient></defs>' +
-        disc(248, '#061c17') + ring(246, 3) + ring(236, 1, 0.7) + ring(206, 1.5) + dots(48, 221, 2.4, g) + dots(8, 221, 6, g)) +
-      layer('r2', line(star(16, 5, 200), 2) + line(star(16, 6, 200, TAU / 32), 1, 0.55)) +
-      layer('r3', disc(118, '#061c17') + ring(118, 2.5) + line(star(24, 7, 116), 0.9, 0.6) + disc(92, '#04140f') + ring(92, 2))
+        disc(226, '#061c17') + '<path d="' + wall(28, 224, 248) + '" fill="#061c17" stroke="none"/>' + line(wall(28, 224, 248), 3) + ring(210, 1, 0.7)) +
+      layer('r2', arcs(8, 186, 0.8, 9) + ring(170, 1, 0.6) + arcs(32, 156, 0.5, 3, 0.55)) +
+      layer('r3', '<path d="' + wall(16, 122, 138) + '" fill="#061c17" stroke="none"/>' + line(wall(16, 122, 138), 2.5) + disc(104, '#04140f') + ring(104, 2))
   }
   function lattice() {
-    var id = 'sl' + ++uid, s = 120
-    return '<svg class="lattice" aria-hidden="true"><defs><pattern id="' + id + '" width="120" height="120" patternUnits="userSpaceOnUse" x="50%"><g fill="none" stroke="#6fe8cd" opacity=".15"><path transform="translate(60 60)" d="' + star(8, 3, s / 2) + '"/><path d="M0 0L120 120M120 0L0 120" opacity=".45"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#' + id + ')"/></svg>'
+    var id = 'sl' + ++uid
+    return '<svg class="lattice" aria-hidden="true"><defs><pattern id="' + id + '" width="132" height="112" patternUnits="userSpaceOnUse" x="50%"><path fill="none" stroke="#6fe8cd" stroke-width="1.5" opacity=".11" d="M0 1H132M0 57H132M0 1V57M66 57V112"/></pattern></defs><rect width="100%" height="100%" fill="url(#' + id + ')"/></svg>'
   }
   $$('[data-seal]').forEach(function (el) { el.insertAdjacentHTML('afterbegin', seal()) })
   $$('[data-lattice]').forEach(function (el) { el.insertAdjacentHTML('afterbegin', lattice()) })
