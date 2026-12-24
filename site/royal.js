@@ -23,14 +23,14 @@
   function seal() {
     var g = 'sg' + ++uid
     var layer = function (cls, body) { return '<svg class="r ' + cls + '" viewBox="-250 -250 500 500" fill="none" stroke="url(#' + g + ')">' + body + '</svg>' }
-    return layer('r1', '<defs><linearGradient id="' + g + '" gradientUnits="userSpaceOnUse" x1="-200" y1="-250" x2="200" y2="250"><stop offset="0" stop-color="#f3eaff"/><stop offset=".35" stop-color="#a78bfa"/><stop offset=".65" stop-color="#7c3aed"/><stop offset="1" stop-color="#e2a6f5"/></linearGradient></defs>' +
-        disc(248, '#12082b') + ring(246, 3) + ring(236, 1, 0.7) + ring(206, 1.5) + dots(48, 221, 2.4, g) + dots(8, 221, 6, g)) +
+    return layer('r1', '<defs><linearGradient id="' + g + '" gradientUnits="userSpaceOnUse" x1="-200" y1="-250" x2="200" y2="250"><stop offset="0" stop-color="#eafff9"/><stop offset=".35" stop-color="#2ee6c0"/><stop offset=".65" stop-color="#0f9d7a"/><stop offset="1" stop-color="#8ff0d6"/></linearGradient></defs>' +
+        disc(248, '#061c17') + ring(246, 3) + ring(236, 1, 0.7) + ring(206, 1.5) + dots(48, 221, 2.4, g) + dots(8, 221, 6, g)) +
       layer('r2', line(star(16, 5, 200), 2) + line(star(16, 6, 200, TAU / 32), 1, 0.55)) +
-      layer('r3', disc(118, '#12082b') + ring(118, 2.5) + line(star(24, 7, 116), 0.9, 0.6) + disc(92, '#0d0620') + ring(92, 2))
+      layer('r3', disc(118, '#061c17') + ring(118, 2.5) + line(star(24, 7, 116), 0.9, 0.6) + disc(92, '#04140f') + ring(92, 2))
   }
   function lattice() {
     var id = 'sl' + ++uid, s = 120
-    return '<svg class="lattice" aria-hidden="true"><defs><pattern id="' + id + '" width="120" height="120" patternUnits="userSpaceOnUse" x="50%"><g fill="none" stroke="#b79cff" opacity=".15"><path transform="translate(60 60)" d="' + star(8, 3, s / 2) + '"/><path d="M0 0L120 120M120 0L0 120" opacity=".45"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#' + id + ')"/></svg>'
+    return '<svg class="lattice" aria-hidden="true"><defs><pattern id="' + id + '" width="120" height="120" patternUnits="userSpaceOnUse" x="50%"><g fill="none" stroke="#6fe8cd" opacity=".15"><path transform="translate(60 60)" d="' + star(8, 3, s / 2) + '"/><path d="M0 0L120 120M120 0L0 120" opacity=".45"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#' + id + ')"/></svg>'
   }
   $$('[data-seal]').forEach(function (el) { el.insertAdjacentHTML('afterbegin', seal()) })
   $$('[data-lattice]').forEach(function (el) { el.insertAdjacentHTML('afterbegin', lattice()) })
@@ -137,9 +137,9 @@
     x.fillRect(0, 0, 32, 32)
     return c
   }
-  var VIOLET = glow('150,110,255'), GOLD = glow('233,184,114')
+  var GREEN = glow('46,230,192'), GOLD = glow('233,184,114')
   var N = innerWidth < 700 ? 34 : 80
-  var bits = Array.from({ length: N }, function (_, i) { return { x: Math.random(), o: Math.random(), l: 9000 + Math.random() * 9000, s: 4 + Math.random() * 11, c: i % 7 ? VIOLET : GOLD } })
+  var bits = Array.from({ length: N }, function (_, i) { return { x: Math.random(), o: Math.random(), l: 9000 + Math.random() * 9000, s: 4 + Math.random() * 11, c: i % 7 ? GREEN : GOLD } })
   function draw(now) {
     cx.clearRect(0, 0, W, H)
     cx.globalCompositeOperation = 'lighter'
