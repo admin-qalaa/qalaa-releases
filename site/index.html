@@ -132,6 +132,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav-disc { display: inline-flex; align-items: center; gap: 8px; margin-inline-start: 4px; padding: 7px 14px; border-radius: 999px; background: #5865f2; color: #fff; text-decoration: none; font: 500 14px var(--f-body); white-space: nowrap; transition: background .15s; }
 .nav-disc:hover { background: #4f5be0; }
 .nav-disc svg, .btn-discord svg { width: 18px; height: 18px; flex: none; }
+@media (max-width: 900px) { .nav ul { display: none; } .nav-disc { margin-inline-start: auto; } }
 @media (max-width: 760px) { .nav-disc { margin-inline-start: auto; } .nav-disc span { display: none; } .nav-disc { padding: 8px 10px; } .lang { margin-inline-start: 0; } }
 
 /* ---------- promo video ---------- */
