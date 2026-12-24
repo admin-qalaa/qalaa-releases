@@ -8,7 +8,7 @@
 <meta property="og:description" content="شغّل سيرفرات الألعاب على جهازك بضغطة زر. ماينكرافت، ARK، FiveM و31 لعبة.">
 <meta property="og:image" content="https://qalaa.org/shot-overview.webp">
 <meta property="og:url" content="https://qalaa.org/">
-<meta name="theme-color" content="#080c11">
+<meta name="theme-color" content="#050d0b">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="canonical" href="https://qalaa.org/">
 <title>Qalaa قلعة</title>
@@ -76,9 +76,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 /* ---------- hero ---------- */
 .hero { position: relative; padding-block: 72px 0; overflow: hidden; }
 .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 620px; background: radial-gradient(closest-side, color-mix(in srgb, var(--torch) 16%, transparent), transparent 70%); pointer-events: none; }
-.stars { position: absolute; inset: 0; pointer-events: none; opacity: .55; background-image: radial-gradient(1px 1px at 12% 18%, var(--ink-2) 50%, transparent 51%), radial-gradient(1px 1px at 78% 12%, var(--ink-2) 50%, transparent 51%), radial-gradient(1.5px 1.5px at 64% 30%, var(--ink) 50%, transparent 51%), radial-gradient(1px 1px at 30% 8%, var(--ink-3) 50%, transparent 51%), radial-gradient(1px 1px at 90% 40%, var(--ink-3) 50%, transparent 51%), radial-gradient(1px 1px at 46% 22%, var(--ink-2) 50%, transparent 51%), radial-gradient(1px 1px at 6% 44%, var(--ink-3) 50%, transparent 51%); }
-.hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr .95fr; gap: 48px; align-items: center; }
-.hero-grid > * { min-width: 0; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--torch); border: 1px solid color-mix(in srgb, var(--torch) 35%, transparent); background: color-mix(in srgb, var(--torch) 8%, transparent); padding: 5px 14px; border-radius: 999px; }
 .eyebrow i { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 var(--ok); animation: pulse 2s infinite; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 8px transparent; } }
@@ -94,8 +91,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .hero-facts span { display: inline-flex; align-items: center; gap: 7px; }
 .hero-facts svg { width: 16px; height: 16px; color: var(--torch); }
 
-/* the rising castle + its console */
-.keep { position: relative; }
 .castle { width: 100%; height: auto; display: block; overflow: visible; }
 .castle .blk { animation: rise .7s cubic-bezier(.2,.9,.25,1.2) backwards; transform-box: fill-box; transform-origin: bottom; }
 @keyframes rise { from { transform: translateY(40px) scaleY(.3); opacity: 0; } }
@@ -103,15 +98,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 @keyframes wave { 50% { transform: skewY(-10deg) scaleX(.86); } }
 .castle .win { animation: glow 3.2s ease-in-out infinite; }
 @keyframes glow { 50% { opacity: .45; } }
-.term { position: absolute; inset-inline: 8%; bottom: 7%; background: color-mix(in srgb, var(--stone-0) 92%, transparent); border: 1px solid var(--wall); border-radius: 12px; box-shadow: 0 24px 50px -16px #000; direction: ltr; text-align: left; overflow: hidden; }
-.term-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--stone-3); font: 12px var(--f-mono); color: var(--ink-3); }
-.term-bar i { width: 9px; height: 9px; border-radius: 50%; background: var(--wall); }
-.term-bar i:first-child { background: var(--ok); }
-.term-bar b { margin-left: auto; font-weight: 400; color: var(--ok); }
-.term pre { margin: 0; padding: 12px 14px; font: 12.5px/1.75 var(--f-mono); color: var(--ink-2); white-space: pre-wrap; word-break: break-word; }
-.term pre span { display: block; animation: line .01s backwards; }
-.term .c-t { color: var(--torch); } .term .c-s { color: var(--sand); } .term .c-ok { color: var(--ok); }
-@keyframes line { from { visibility: hidden; } }
 
 /* ---------- battlements ---------- */
 .crenel { height: 20px; background: var(--stone-1); -webkit-mask: linear-gradient(90deg, #000 50%, transparent 0) 0 0 / var(--merlon) 100%; mask: linear-gradient(90deg, #000 50%, transparent 0) 0 0 / var(--merlon) 100%; margin-top: 64px; }
@@ -119,7 +105,6 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .band + .crenel-down { height: 20px; background: var(--stone-1); -webkit-mask: linear-gradient(90deg, #000 50%, transparent 0) calc(var(--merlon) / 2) 0 / var(--merlon) 100%; mask: linear-gradient(90deg, #000 50%, transparent 0) calc(var(--merlon) / 2) 0 / var(--merlon) 100%; }
 
 /* ---------- screenshot ---------- */
-.shot { padding-block: 40px 72px; }
 .frame { border-radius: 16px; border: 1px solid var(--wall); background: var(--stone-2); overflow: hidden; box-shadow: 0 40px 90px -30px #000, 0 0 0 6px color-mix(in srgb, var(--stone-2) 60%, transparent); }
 .frame-bar { display: flex; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--stone-3); }
 .frame-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--wall); }
@@ -132,6 +117,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .nav-disc { display: inline-flex; align-items: center; gap: 8px; margin-inline-start: 4px; padding: 7px 14px; border-radius: 999px; background: #5865f2; color: #fff; text-decoration: none; font: 500 14px var(--f-body); white-space: nowrap; transition: background .15s; }
 .nav-disc:hover { background: #4f5be0; }
 .nav-disc svg, .btn-discord svg { width: 18px; height: 18px; flex: none; }
+@media (max-width: 900px) { .nav ul { display: none; } .nav-disc { margin-inline-start: auto; } }
 @media (max-width: 760px) { .nav-disc { margin-inline-start: auto; } .nav-disc span { display: none; } .nav-disc { padding: 8px 10px; } .lang { margin-inline-start: 0; } }
 
 /* ---------- promo video ---------- */
@@ -213,6 +199,24 @@ section.sec { padding-block: 84px; scroll-margin-top: 72px; }
 .import { margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px; border: 1.5px dashed var(--wall); border-radius: 12px; color: var(--ink-2); font-size: 14.5px; }
 .import svg { width: 20px; height: 20px; color: var(--sand); }
 
+/* ---------- Qalaa Pro interface ---------- */
+.pro-sec { position: relative; overflow: hidden; }
+.pro-sec::before { content: ""; position: absolute; inset: 0 -10% auto; height: 760px; background: radial-gradient(closest-side, color-mix(in srgb, var(--sand) 15%, transparent), transparent 72%); pointer-events: none; }
+.pro-sec .wrap { position: relative; }
+.pro-sec .head { max-width: 720px; margin-inline: auto; text-align: center; }
+.pro-sec h2 em { font-style: normal; color: var(--sand); white-space: nowrap; }
+.pro-sec .frame { border-color: color-mix(in srgb, var(--sand) 38%, var(--wall)); }
+.pro-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.pro-two figure { margin: 0; min-width: 0; }
+.pro-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 48px; }
+.pro-list svg { width: 24px; height: 24px; color: var(--sand); }
+.pro-list h3 { font: 500 18px/1.5 var(--f-body); margin-top: 8px; }
+.pro-list p { color: var(--ink-2); font-size: 15px; margin-top: 4px; }
+.soon-tag { font-size: 11.5px; color: var(--sand); border: 1px solid color-mix(in srgb, var(--sand) 40%, transparent); border-radius: 999px; padding: 1px 8px; margin-inline-start: 6px; white-space: nowrap; }
+@media (max-width: 900px) { .pro-list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .pro-two { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .pro-list { grid-template-columns: 1fr; gap: 22px; } }
+
 /* ---------- pricing ---------- */
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; }
 .plan { border-radius: 20px; padding: 32px; background: var(--stone-2); border: 1px solid var(--stone-3); display: grid; gap: 18px; align-content: start; }
@@ -287,7 +291,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
 [lang=en] .hero h1 { letter-spacing: -.02em; }
 
 @media (max-width: 900px) {
-  .hero-grid, .split { grid-template-columns: 1fr; gap: 40px; }
+  .split { grid-template-columns: 1fr; gap: 40px; }
   .split.rev > :first-child { order: 2; }
   .hero { padding-block: 44px 0; }
 }
@@ -297,7 +301,18 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: 
 }
 footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:hover { color: var(--torch); }
 </style>
-
+<link rel="stylesheet" href="/royal.css?v=1">
+<script>
+/* The opening gate plays once per visit, and never for people who asked for less motion. */
+(function (r) {
+  try {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || sessionStorage.getItem("qalaa-gate")) return;
+    sessionStorage.setItem("qalaa-gate", "1");
+  } catch (e) { return; }
+  r.classList.add("gate-on");
+  setTimeout(function () { if (!r.classList.contains("gate-ready")) r.classList.remove("gate-on"); }, 3000);
+})(document.documentElement);
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -339,7 +354,8 @@ footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:
     <ul>
       <li><a href="#games" data-i="nav1">الألعاب</a></li>
       <li><a href="#features" data-i="nav2">المزايا</a></li>
-      <li><a href="#pricing" data-i="nav3">الأسعار</a></li>
+      <li><a href="#pro" data-i="navpro">Qalaa Pro</a></li>
+        <li><a href="#pricing" data-i="nav3">الأسعار</a></li>
       <li><a href="#faq" data-i="nav4">أسئلة</a></li>
       <li><a href="/app/" data-i="nav5">تطبيق الجوال</a></li>
     </ul>
@@ -348,29 +364,10 @@ footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:
   </div>
 </nav>
 
-<header class="hero" id="top">
-  <div class="stars"></div>
-  <div class="wrap hero-grid">
-    <div>
-      <span class="eyebrow"><i></i><span data-i="eyebrow">سيرفرك يشتغل على جهازك، مجاناً</span><span class="ver">v1.0.24 BETA</span></span>
-      <h1 data-i="h1">ابنِ <em>قلعتك</em> وادعُ أصحابك يلعبون فيها</h1>
-      <p class="lede" data-i="lede">قلعة تثبّت وتشغّل سيرفرات الألعاب على كمبيوترك بضغطة زر. ماينكرافت، آرك، FiveM، كاونتر سترايك 2 و31 لعبة. بدون أوامر وبدون تعقيد.</p>
-      <div class="ksa"><img class="ksa-flag" src="/ksa-flag.webp" width="36" height="24" alt="علم السعودية"><span data-i="ksa">تطبيق سعودي 100% بأيدي مطورين سعوديين</span></div>
-      <div class="cta-row">
-        <a class="btn btn-main" href="https://github.com/QalaaApp/qalaa-releases/raw/main/Qalaa-Setup-1.0.24.exe" target="_blank" rel="noopener"><svg><use href="#i-win"/></svg><span><span data-i="dlwin">حمّل لويندوز</span><small data-i="dlsub">Windows 10 / 11 · 64-bit · 1.0.24 Beta</small></span></a>
-        <a class="btn btn-ghost" href="https://github.com/QalaaApp/qalaa-releases/raw/main/Qalaa-1.0.24.x86_64.rpm" target="_blank" rel="noopener"><svg><use href="#i-linux"/></svg><span><span data-i="dllin">حمّل للينكس</span><small data-i="dllinsub">Nobara / Fedora · RPM · 1.0.24 Beta</small></span></a>
-        <a class="btn btn-discord" href="https://discord.gg/rfXA54Bx3k" target="_blank" rel="noopener"><svg><use href="#i-discord"/></svg><span><span data-i="discbtn">انضم لمجتمعنا في ديسكورد</span><small data-i="discsub">المطوّر متواجد ويساعدك فوراً</small></span></a>
-        <a class="btn btn-ghost" href="#pricing"><svg><use href="#i-crown"/></svg><span><span data-i="seepro">شوف باقة Pro</span><small data-i="seeprosub">من 10 ر.س أسبوعياً</small></span></a>
-      </div>
-      <p class="soon-note" data-i="soon">مجاني. التحديثات تنزل تلقائياً من داخل التطبيق.</p>
-      <div class="hero-facts">
-        <span><svg><use href="#i-check"/></svg><span data-i="f1">مجاني للبدء</span></span>
-        <span><svg><use href="#i-check"/></svg><span data-i="f2">عربي وإنجليزي</span></span>
-        <span><svg><use href="#i-check"/></svg><span data-i="f3">تحكّم من جوالك</span></span>
-      </div>
-    </div>
-
-    <div class="keep" aria-hidden="true">
+<header class="hero" id="top" data-lattice>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="wrap hero-c">
+    <div class="emblem seal" data-seal aria-hidden="true">
       <svg class="castle" viewBox="0 0 480 420">
         <defs>
           <linearGradient id="cg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2ee6c0"/><stop offset="1" stop-color="#1689a8"/></linearGradient>
@@ -394,14 +391,45 @@ footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:
         <rect class="win" style="animation-delay:.5s" x="61" y="200" width="12" height="20" rx="6" fill="#e9b872" opacity=".8"/>
         <rect class="win" style="animation-delay:1.6s" x="407" y="200" width="12" height="20" rx="6" fill="#e9b872" opacity=".8"/>
       </svg>
-      <div class="term">
-        <div class="term-bar"><i></i><i></i><i></i><span>survival-world</span><b>● online</b></div>
-<pre><span class="c-t" style="animation-delay:1.3s">[Qalaa] Installing Minecraft Paper 1.21.4…</span><span style="animation-delay:1.8s">[Qalaa] Java 21 ready · EULA accepted</span><span style="animation-delay:2.3s">[Server] Done (2.1s)! For help, type "help"</span><span class="c-ok" style="animation-delay:2.8s">[status] starting → online</span><span class="c-s" style="animation-delay:3.4s">[Server] Sara joined the game</span></pre>
-      </div>
     </div>
+    <div class="hero-tags">
+      <span class="eyebrow"><i></i><span data-i="eyebrow">سيرفرك يشتغل على جهازك، مجاناً</span><span class="ver">v1.0.24 BETA</span></span>
+      <div class="ksa"><img class="ksa-flag" src="/ksa-flag.webp" width="36" height="24" alt="علم السعودية"><span data-i="ksa">تطبيق سعودي 100% بأيدي مطورين سعوديين</span></div>
+    </div>
+    <h1 data-i="h1">ابنِ <em>قلعتك</em> وادعُ أصحابك يلعبون فيها</h1>
+    <p class="lede" data-i="lede">قلعة تثبّت وتشغّل سيرفرات الألعاب على كمبيوترك بضغطة زر. ماينكرافت، آرك، FiveM، كاونتر سترايك 2 و31 لعبة. بدون أوامر وبدون تعقيد.</p>
+      <div class="cta-row">
+        <a class="btn btn-main" href="https://github.com/QalaaApp/qalaa-releases/raw/main/Qalaa-Setup-1.0.24.exe" target="_blank" rel="noopener"><svg><use href="#i-win"/></svg><span><span data-i="dlwin">حمّل لويندوز</span><small data-i="dlsub">Windows 10 / 11 · 64-bit · 1.0.24 Beta</small></span></a>
+        <a class="btn btn-ghost" href="https://github.com/QalaaApp/qalaa-releases/raw/main/Qalaa-1.0.24.x86_64.rpm" target="_blank" rel="noopener"><svg><use href="#i-linux"/></svg><span><span data-i="dllin">حمّل للينكس</span><small data-i="dllinsub">Nobara / Fedora · RPM · 1.0.24 Beta</small></span></a>
+        <a class="btn btn-discord" href="https://discord.gg/rfXA54Bx3k" target="_blank" rel="noopener"><svg><use href="#i-discord"/></svg><span><span data-i="discbtn">انضم لمجتمعنا في ديسكورد</span><small data-i="discsub">المطوّر متواجد ويساعدك فوراً</small></span></a>
+        <a class="btn btn-ghost" href="#pricing"><svg><use href="#i-crown"/></svg><span><span data-i="seepro">شوف باقة Pro</span><small data-i="seeprosub">من 10 ر.س أسبوعياً</small></span></a>
+      </div>
+    <p class="soon-note" data-i="soon">مجاني. التحديثات تنزل تلقائياً من داخل التطبيق.</p>
+      <div class="hero-facts">
+        <span><svg><use href="#i-check"/></svg><span data-i="f1">مجاني للبدء</span></span>
+        <span><svg><use href="#i-check"/></svg><span data-i="f2">عربي وإنجليزي</span></span>
+        <span><svg><use href="#i-check"/></svg><span data-i="f3">تحكّم من جوالك</span></span>
+      </div>
   </div>
-  <div class="crenel"></div>
+  <div class="wrap stage">
+    <div class="frame">
+      <div class="frame-bar"><i></i><i></i><i></i></div>
+      <img src="shot-overview.webp" width="1440" height="900" alt="لوحة سيرفر ماينكرافت في قلعة: الحالة، الذاكرة، اللاعبين، الكونسول" data-i-alt="altshot">
+    </div>
+    <p class="caption" data-i="cap">لقطة حقيقية من التطبيق: سيرفر ماينكرافت شغّال، مع لاعبين متصلين والكونسول المباشر.</p>
+  </div>
+  <div class="crenel" style="margin-top:0"></div>
 </header>
+
+<div class="band">
+  <div class="wrap stats">
+    <div class="stat"><b data-n="31">31</b><span data-i="st1">لعبة مدعومة</span></div>
+    <div class="stat"><b data-n="46">46</b><span data-i="st2">ميزة في برنامج واحد</span></div>
+    <div class="stat"><b>0</b><span data-i="st3">ريال إيجار سيرفر</span></div>
+    <div class="stat"><b>100%</b><span data-i="st4">سعودي</span></div>
+  </div>
+</div>
+<div class="crenel-down band"></div>
 
 <section class="promo" id="video">
   <div class="wrap">
@@ -414,16 +442,6 @@ footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:
     </div>
   </div>
 </section>
-
-<div class="band">
-  <div class="wrap shot">
-    <div class="frame">
-      <div class="frame-bar"><i></i><i></i><i></i></div>
-      <img src="shot-overview.webp" width="1440" height="900" alt="لوحة سيرفر ماينكرافت في قلعة: الحالة، الذاكرة، اللاعبين، الكونسول" data-i-alt="altshot">
-    </div>
-    <p class="caption" data-i="cap">لقطة حقيقية من التطبيق: سيرفر ماينكرافت شغّال، مع لاعبين متصلين والكونسول المباشر.</p>
-  </div>
-</div>
 
 <main>
   <section class="sec" id="games">
@@ -466,9 +484,9 @@ footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:
         <h2 data-i="hh">من التحميل للعب في ثلاث خطوات</h2>
       </div>
       <div class="steps">
-        <div class="step"><div class="n">١</div><h3 data-i="s1h">حمّل قلعة</h3><p data-i="s1p">شغّل البرنامج على الكمبيوتر اللي بيكون عليه السيرفر.</p></div>
-        <div class="step"><div class="n">٢</div><h3 data-i="s2h">اختر اللعبة واضغط تشغيل</h3><p data-i="s2p">قلعة تنزّل السيرفر وتفتح المنافذ في جدار الحماية تلقائياً.</p></div>
-        <div class="step"><div class="n">٣</div><h3 data-i="s3h">شارك العنوان مع أصحابك</h3><p data-i="s3p">انسخ العنوان من الواجهة وأرسله لهم، وابدأ اللعب.</p><span class="addr mono">203.0.113.24:25565</span></div>
+        <div class="step"><div class="n" data-i="n1">١</div><h3 data-i="s1h">حمّل قلعة</h3><p data-i="s1p">شغّل البرنامج على الكمبيوتر اللي بيكون عليه السيرفر.</p></div>
+        <div class="step"><div class="n" data-i="n2">٢</div><h3 data-i="s2h">اختر اللعبة واضغط تشغيل</h3><p data-i="s2p">قلعة تنزّل السيرفر وتفتح المنافذ في جدار الحماية تلقائياً.</p></div>
+        <div class="step"><div class="n" data-i="n3">٣</div><h3 data-i="s3h">شارك العنوان مع أصحابك</h3><p data-i="s3p">انسخ العنوان من الواجهة وأرسله لهم، وابدأ اللعب.</p><span class="addr mono">203.0.113.24:25565</span></div>
       </div>
     </div>
   </section>
@@ -548,6 +566,40 @@ footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:
     </div>
   </section>
 
+  <section class="sec pro-sec" id="pro">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker" data-i="pik">قريباً لمشتركين Pro</span>
+        <h2 data-i="pih">اشترك، وتنفتح لك واجهة <em>Qalaa Pro</em></h2>
+        <p data-i="pip">واجهة ثانية كاملة داخل نفس البرنامج. سيرفراتك وعوالمك تنتقل معك مثل ما هي، وترجع للواجهة العادية متى ما تبي.</p>
+      </div>
+      <div class="cmp">
+        <img src="shot-overview.webp" width="1440" height="900" loading="lazy" alt="لوحة سيرفر ماينكرافت في قلعة: الحالة، الذاكرة، اللاعبين، الكونسول" data-i-alt="altshot">
+        <img class="top" src="shot-pro-server.webp" width="1400" height="875" loading="lazy" alt="صفحة سيرفر ماينكرافت في واجهة Qalaa Pro" data-i-alt="altpro2">
+        <span class="cap a">Qalaa Pro</span><span class="cap b" data-i="cmpb">الواجهة العادية</span>
+        <span class="bar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <input type="range" min="0" max="100" value="55" aria-label="قارن بين الواجهتين / Compare the two interfaces">
+      </div>
+      <p class="caption" data-i="cmpc">اسحب الخط وقارن: صفحة السيرفر في الواجهتين، ببيانات تجريبية.</p>
+      <div class="pro-two">
+        <figure>
+          <div class="frame"><img src="shot-pro.webp" width="1400" height="875" loading="lazy" alt="الصفحة الرئيسية في واجهة Qalaa Pro: اللاعبين والرام والسيرفرات والتنبيهات" data-i-alt="altpro"></div>
+          <figcaption class="caption" data-i="pic1">الصفحة الرئيسية في Qalaa Pro، ببيانات تجريبية.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="shot-pro-opening.webp" width="1360" height="840" loading="lazy" alt="بوابة القلعة تفتح على واجهة Qalaa Pro" data-i-alt="altpro3"></div>
+          <figcaption class="caption" data-i="pic3">بوابة القلعة تنفتح لك أول ما تشترك.</figcaption>
+        </figure>
+      </div>
+      <div class="pro-list">
+        <div><svg><use href="#i-flag"/></svg><h3 data-i="pi1h">بطولات مع أصدقائك</h3><p data-i="pi1p">سوّ بطولة على سيرفرك، وأصدقاؤك يسجلون فيها من عندهم.</p></div>
+        <div><svg><use href="#i-shield"/></svg><h3 data-i="pi2h">مشرفين لكل سيرفر</h3><p data-i="pi2p">اختر المشرف، واختر وش يقدر يسوي بالضبط.</p></div>
+        <div><svg><use href="#i-users"/></svg><h3 data-i="pi3h">أصدقاؤك يشوفون سيرفرك</h3><p data-i="pi3p">يعرفون متى يشتغل، ويدخلون بضغطة أو يطلبون إذنك.</p></div>
+        <div><svg><use href="#i-chart"/></svg><h3 data-i="pi4h">جهازك وسيرفراتك بنظرة</h3><p data-i="pi4p">اللاعبين والرام والمعالج والتنبيهات في صفحة وحدة.</p></div>
+      </div>
+    </div>
+  </section>
+
   <div class="crenel" style="margin-top:0"></div>
   <section class="sec band" id="pricing">
     <div class="wrap">
@@ -585,6 +637,7 @@ footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:
             <li><svg><use href="#i-check"/></svg><span data-i="pr3">نسخ احتياطي وإعادة تشغيل وتحديث مجدول</span></li>
             <li><svg><use href="#i-check"/></svg><span data-i="pr4">إشعارات ديسكورد</span></li>
             <li><svg><use href="#i-check"/></svg><span data-i="pr6">الصفحة الذكية وآلة الزمن</span></li>
+            <li><svg><use href="#i-check"/></svg><span data-i="pr7"><b>واجهة Qalaa Pro</b> والبطولات والمشرفين <span class="soon-tag">قريباً</span></span></li>
             <li><svg><use href="#i-check"/></svg><span data-i="pr5">الاشتراك مربوط بحسابك في قلعة</span></li>
           </ul>
           <a class="btn btn-royal" href="https://mail.google.com/mail/?view=cm&amp;to=support@qalaa.org&amp;su=Qalaa%20Pro" target="_blank" rel="noopener"><svg><use href="#i-crown"/></svg><span data-i="getpro">اشترك في Pro</span></a>
@@ -611,13 +664,15 @@ footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:
         <details><summary data-i="q3">كيف يدخل أصحابي من بيوتهم؟</summary><p data-i="a3">تحتاج تفتح منفذ في الراوتر. قلعة تحاول تفتحه تلقائياً عبر UPnP، ولو ما زبط، مساعد الذكاء الاصطناعي يشرح لك الخطوات لنوع الراوتر حقك.</p></details>
         <details><summary data-i="q4">وش مواصفات الجهاز المطلوبة؟</summary><p data-i="a4">ماينكرافت يكفيه 4 جيجا رام لعدد قليل من اللاعبين. آرك أسندد يحتاج تقريباً 16 جيجا رام أو أكثر. كل ما زاد اللاعبين والمودات زاد الاحتياج.</p></details>
         <details><summary data-i="q6">كيف أشترك في Pro؟</summary><p data-i="a6">سجّل حساب في قلعة، وبعدها راسلنا على support@qalaa.org. كل حساب جديد ياخذ 3 أيام Pro مجاناً. بعدها الأسبوعي بـ 10 ر.س والشهري بـ 29 ر.س، ونفعّله على حسابك مباشرة.</p></details>
+        <details><summary data-i="q8">وش هي واجهة Qalaa Pro؟</summary><p data-i="a8">واجهة ثانية داخل نفس البرنامج لمشتركين Pro، وتوصل مع التحديث الجاي. ما تحتاج تحمّل شي ثاني، وسيرفراتك تبقى مكانها. ولو تحب الواجهة العادية، ترجع لها من الإعدادات واشتراكك يبقى مفعّل. والمجاني يبقى على واجهته مثل ما هو.</p></details>
         <details><summary data-i="q7">وش هو خادم القلعة؟</summary><p data-i="a7">مساعد ذكاء اصطناعي داخل التطبيق. تختار مزوّده (Groq مجاني وأسرع استجابة وهو الموصى به، أو Gemini مجاني، أو Claude، أو ChatGPT) ويجاوبك عن السيرفر والمنافذ والإعدادات.</p><p data-i="a7t"><small class="trust">🔒 مفتاحك الخاص يُحفظ مشفّراً على جهازك فقط ولا يصل إلى خوادمنا أبداً.<br><a href="/privacy#ai-keys">سياسة الخصوصية</a></small></p></details>
-        <details><summary data-i="q5">على أي نظام يشتغل؟</summary><p data-i="a5">حالياً قلعة لويندوز 10 و 11 فقط.</p></details>
+        <details><summary data-i="q5">على أي نظام يشتغل؟</summary><p data-i="a5">ويندوز 10 و 11. وفيه نسخة بيتا للينكس: Nobara و Fedora و CachyOS و Arch.</p></details>
       </div>
     </div>
   </section>
 
   <section class="final" id="download">
+    <div class="leaf l" data-lattice></div><div class="leaf r" data-lattice></div>
     <div class="wrap">
       <svg class="final-castle" viewBox="0 0 64 64" aria-hidden="true"><rect x="31" y="9" width="2" height="18" fill="#e9b872"/><path d="M33 9l10 3.75-10 3.75z" fill="#e9b872"/><path d="M14 50V24h6v5h5v-5h14v5h5v-5h6v26H38V40a6 6 0 0 0-12 0v10z" fill="url(#lg)"/></svg>
       <h2 data-i="endh">قلعتك جاهزة تنبني</h2>
@@ -648,6 +703,7 @@ footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:
 <script>
 (function () {
   var EN = {
+    navpro: "Qalaa Pro", pik: "Coming soon for Pro", pih: "Subscribe, and the <em>Qalaa Pro</em> interface opens for you", pip: "A whole second interface inside the same app. Your servers and worlds come along untouched, and you can go back to the regular interface any time.", pic1: "The Qalaa Pro home page, with sample data.", cmpb: "Regular interface", cmpc: "Drag the line to compare: the server page in both interfaces, with sample data.", n1: "1", n2: "2", n3: "3", st1: "supported games", st2: "features in one app", st3: "SAR in server rent", st4: "Saudi", pic3: "The castle gate opens the moment you subscribe.", pi1h: "Tournaments with friends", pi1p: "Run a tournament on your server, and friends sign up from their own PC.", pi2h: "Moderators per server", pi2p: "Pick the moderator, then pick exactly what they can do.", pi3h: "Friends see your server", pi3p: "They know when it is running, and join in one click or ask for your OK.", pi4h: "Everything at a glance", pi4p: "Players, RAM, CPU and alerts on one page.", pr7: "<b>The Qalaa Pro interface</b>, tournaments and moderators <span class=\"soon-tag\">Soon</span>", q8: "What is the Qalaa Pro interface?", a8: "A second interface inside the same app for Pro subscribers, arriving with the next update. There is nothing else to download and your servers stay where they are. If you prefer the regular interface, switch back in Settings and Pro stays on. Free users keep the interface they have.", altpro: "The Qalaa Pro home page: players, RAM, servers and alerts", altpro2: "A Minecraft server page in the Qalaa Pro interface", altpro3: "The castle gate opening to the Qalaa Pro interface",
     brand: "Qalaa", nav1: "Games", nav2: "Features", nav3: "Pricing", nav4: "FAQ", nav5: "Phone app",
     eyebrow: "Your server runs on your own PC, for free",
     ksa: "100% Saudi app, built by Saudi developers",
@@ -718,7 +774,7 @@ footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:
     q2: "Do I need to know how to code?", a2: "No. Everything is buttons and cards. The code editor is there if you want to go deeper, but it's optional.",
     q3: "How do friends join from their homes?", a3: "You need an open port on your router. Qalaa tries to open it with UPnP, and if that doesn't work, the AI helper walks you through the steps for your router.",
     q4: "What PC do I need?", a4: "Minecraft runs well on 4 GB of RAM for a few players. ARK: Survival Ascended needs around 16 GB or more. More players and mods need more.",
-    q5: "Which systems does it run on?", a5: "Right now Qalaa runs on Windows 10 and 11 only.",
+    q5: "Which systems does it run on?", a5: "Windows 10 and 11. There is also a Linux beta for Nobara, Fedora, CachyOS and Arch.",
     endh: "Your castle is ready to build", endp: "Download Qalaa, pick your game, and have your friends join tonight.",
     dlwin2: "Download for Windows", soon2: "Version 1.0.24 (Beta) · Windows 10 and 11. If SmartScreen warns you, click \u201CMore info\u201D then \u201CRun anyway\u201D.",
     foot: "© 2026 Qalaa. 100% Saudi app", foot2: "Game names are trademarks of their owners. Qalaa is not affiliated with them.",
@@ -765,6 +821,6 @@ footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:
   });
 })();
 </script>
-
+<script src="/royal.js?v=1"></script>
 </body>
 </html>
