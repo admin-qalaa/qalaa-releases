@@ -213,6 +213,24 @@ section.sec { padding-block: 84px; scroll-margin-top: 72px; }
 .import { margin-top: 6px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px; border: 1.5px dashed var(--wall); border-radius: 12px; color: var(--ink-2); font-size: 14.5px; }
 .import svg { width: 20px; height: 20px; color: var(--sand); }
 
+/* ---------- Qalaa Pro interface ---------- */
+.pro-sec { position: relative; overflow: hidden; }
+.pro-sec::before { content: ""; position: absolute; inset: 0 -10% auto; height: 760px; background: radial-gradient(closest-side, color-mix(in srgb, var(--sand) 15%, transparent), transparent 72%); pointer-events: none; }
+.pro-sec .wrap { position: relative; }
+.pro-sec .head { max-width: 720px; margin-inline: auto; text-align: center; }
+.pro-sec h2 em { font-style: normal; color: var(--sand); white-space: nowrap; }
+.pro-sec .frame { border-color: color-mix(in srgb, var(--sand) 38%, var(--wall)); }
+.pro-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; }
+.pro-two figure { margin: 0; min-width: 0; }
+.pro-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 48px; }
+.pro-list svg { width: 24px; height: 24px; color: var(--sand); }
+.pro-list h3 { font: 500 18px/1.5 var(--f-body); margin-top: 8px; }
+.pro-list p { color: var(--ink-2); font-size: 15px; margin-top: 4px; }
+.soon-tag { font-size: 11.5px; color: var(--sand); border: 1px solid color-mix(in srgb, var(--sand) 40%, transparent); border-radius: 999px; padding: 1px 8px; margin-inline-start: 6px; white-space: nowrap; }
+@media (max-width: 900px) { .pro-list { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .pro-two { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .pro-list { grid-template-columns: 1fr; gap: 22px; } }
+
 /* ---------- pricing ---------- */
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 900px; }
 .plan { border-radius: 20px; padding: 32px; background: var(--stone-2); border: 1px solid var(--stone-3); display: grid; gap: 18px; align-content: start; }
@@ -339,7 +357,8 @@ footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:
     <ul>
       <li><a href="#games" data-i="nav1">الألعاب</a></li>
       <li><a href="#features" data-i="nav2">المزايا</a></li>
-      <li><a href="#pricing" data-i="nav3">الأسعار</a></li>
+      <li><a href="#pro" data-i="navpro">Qalaa Pro</a></li>
+        <li><a href="#pricing" data-i="nav3">الأسعار</a></li>
       <li><a href="#faq" data-i="nav4">أسئلة</a></li>
       <li><a href="/app/" data-i="nav5">تطبيق الجوال</a></li>
     </ul>
@@ -548,6 +567,37 @@ footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:
     </div>
   </section>
 
+  <section class="sec pro-sec" id="pro">
+    <div class="wrap">
+      <div class="head">
+        <span class="kicker" data-i="pik">قريباً لمشتركين Pro</span>
+        <h2 data-i="pih">اشترك، وتنفتح لك واجهة <em>Qalaa Pro</em></h2>
+        <p data-i="pip">واجهة ثانية كاملة داخل نفس البرنامج. سيرفراتك وعوالمك تنتقل معك مثل ما هي، وترجع للواجهة العادية متى ما تبي.</p>
+      </div>
+      <div class="frame">
+        <div class="frame-bar"><i></i><i></i><i></i></div>
+        <img src="shot-pro.webp" width="1400" height="875" loading="lazy" alt="الصفحة الرئيسية في واجهة Qalaa Pro: اللاعبين والرام والسيرفرات والتنبيهات" data-i-alt="altpro">
+      </div>
+      <p class="caption" data-i="pic1">الصفحة الرئيسية في Qalaa Pro، ببيانات تجريبية.</p>
+      <div class="pro-two">
+        <figure>
+          <div class="frame"><img src="shot-pro-server.webp" width="1400" height="875" loading="lazy" alt="صفحة سيرفر ماينكرافت في واجهة Qalaa Pro" data-i-alt="altpro2"></div>
+          <figcaption class="caption" data-i="pic2">كل سيرفر أقسامه مرتبة فوق: الكونسول واللاعبين والمودات والنسخ.</figcaption>
+        </figure>
+        <figure>
+          <div class="frame"><img src="shot-pro-opening.webp" width="1360" height="840" loading="lazy" alt="بوابة القلعة تفتح على واجهة Qalaa Pro" data-i-alt="altpro3"></div>
+          <figcaption class="caption" data-i="pic3">بوابة القلعة تنفتح لك أول ما تشترك.</figcaption>
+        </figure>
+      </div>
+      <div class="pro-list">
+        <div><svg><use href="#i-flag"/></svg><h3 data-i="pi1h">بطولات مع أصدقائك</h3><p data-i="pi1p">سوّ بطولة على سيرفرك، وأصدقاؤك يسجلون فيها من عندهم.</p></div>
+        <div><svg><use href="#i-shield"/></svg><h3 data-i="pi2h">مشرفين لكل سيرفر</h3><p data-i="pi2p">اختر المشرف، واختر وش يقدر يسوي بالضبط.</p></div>
+        <div><svg><use href="#i-users"/></svg><h3 data-i="pi3h">أصدقاؤك يشوفون سيرفرك</h3><p data-i="pi3p">يعرفون متى يشتغل، ويدخلون بضغطة أو يطلبون إذنك.</p></div>
+        <div><svg><use href="#i-chart"/></svg><h3 data-i="pi4h">جهازك وسيرفراتك بنظرة</h3><p data-i="pi4p">اللاعبين والرام والمعالج والتنبيهات في صفحة وحدة.</p></div>
+      </div>
+    </div>
+  </section>
+
   <div class="crenel" style="margin-top:0"></div>
   <section class="sec band" id="pricing">
     <div class="wrap">
@@ -585,6 +635,7 @@ footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:
             <li><svg><use href="#i-check"/></svg><span data-i="pr3">نسخ احتياطي وإعادة تشغيل وتحديث مجدول</span></li>
             <li><svg><use href="#i-check"/></svg><span data-i="pr4">إشعارات ديسكورد</span></li>
             <li><svg><use href="#i-check"/></svg><span data-i="pr6">الصفحة الذكية وآلة الزمن</span></li>
+            <li><svg><use href="#i-check"/></svg><span data-i="pr7"><b>واجهة Qalaa Pro</b> والبطولات والمشرفين <span class="soon-tag">قريباً</span></span></li>
             <li><svg><use href="#i-check"/></svg><span data-i="pr5">الاشتراك مربوط بحسابك في قلعة</span></li>
           </ul>
           <a class="btn btn-royal" href="https://mail.google.com/mail/?view=cm&amp;to=support@qalaa.org&amp;su=Qalaa%20Pro" target="_blank" rel="noopener"><svg><use href="#i-crown"/></svg><span data-i="getpro">اشترك في Pro</span></a>
@@ -611,8 +662,9 @@ footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:
         <details><summary data-i="q3">كيف يدخل أصحابي من بيوتهم؟</summary><p data-i="a3">تحتاج تفتح منفذ في الراوتر. قلعة تحاول تفتحه تلقائياً عبر UPnP، ولو ما زبط، مساعد الذكاء الاصطناعي يشرح لك الخطوات لنوع الراوتر حقك.</p></details>
         <details><summary data-i="q4">وش مواصفات الجهاز المطلوبة؟</summary><p data-i="a4">ماينكرافت يكفيه 4 جيجا رام لعدد قليل من اللاعبين. آرك أسندد يحتاج تقريباً 16 جيجا رام أو أكثر. كل ما زاد اللاعبين والمودات زاد الاحتياج.</p></details>
         <details><summary data-i="q6">كيف أشترك في Pro؟</summary><p data-i="a6">سجّل حساب في قلعة، وبعدها راسلنا على support@qalaa.org. كل حساب جديد ياخذ 3 أيام Pro مجاناً. بعدها الأسبوعي بـ 10 ر.س والشهري بـ 29 ر.س، ونفعّله على حسابك مباشرة.</p></details>
+        <details><summary data-i="q8">وش هي واجهة Qalaa Pro؟</summary><p data-i="a8">واجهة ثانية داخل نفس البرنامج لمشتركين Pro، وتوصل مع التحديث الجاي. ما تحتاج تحمّل شي ثاني، وسيرفراتك تبقى مكانها. ولو تحب الواجهة العادية، ترجع لها من الإعدادات واشتراكك يبقى مفعّل. والمجاني يبقى على واجهته مثل ما هو.</p></details>
         <details><summary data-i="q7">وش هو خادم القلعة؟</summary><p data-i="a7">مساعد ذكاء اصطناعي داخل التطبيق. تختار مزوّده (Groq مجاني وأسرع استجابة وهو الموصى به، أو Gemini مجاني، أو Claude، أو ChatGPT) ويجاوبك عن السيرفر والمنافذ والإعدادات.</p><p data-i="a7t"><small class="trust">🔒 مفتاحك الخاص يُحفظ مشفّراً على جهازك فقط ولا يصل إلى خوادمنا أبداً.<br><a href="/privacy#ai-keys">سياسة الخصوصية</a></small></p></details>
-        <details><summary data-i="q5">على أي نظام يشتغل؟</summary><p data-i="a5">حالياً قلعة لويندوز 10 و 11 فقط.</p></details>
+        <details><summary data-i="q5">على أي نظام يشتغل؟</summary><p data-i="a5">ويندوز 10 و 11. وفيه نسخة بيتا للينكس: Nobara و Fedora و CachyOS و Arch.</p></details>
       </div>
     </div>
   </section>
@@ -648,6 +700,7 @@ footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:
 <script>
 (function () {
   var EN = {
+    navpro: "Qalaa Pro", pik: "Coming soon for Pro", pih: "Subscribe, and the <em>Qalaa Pro</em> interface opens for you", pip: "A whole second interface inside the same app. Your servers and worlds come along untouched, and you can go back to the regular interface any time.", pic1: "The Qalaa Pro home page, with sample data.", pic2: "Every server keeps its sections on top: console, players, mods and backups.", pic3: "The castle gate opens the moment you subscribe.", pi1h: "Tournaments with friends", pi1p: "Run a tournament on your server, and friends sign up from their own PC.", pi2h: "Moderators per server", pi2p: "Pick the moderator, then pick exactly what they can do.", pi3h: "Friends see your server", pi3p: "They know when it is running, and join in one click or ask for your OK.", pi4h: "Everything at a glance", pi4p: "Players, RAM, CPU and alerts on one page.", pr7: "<b>The Qalaa Pro interface</b>, tournaments and moderators <span class=\"soon-tag\">Soon</span>", q8: "What is the Qalaa Pro interface?", a8: "A second interface inside the same app for Pro subscribers, arriving with the next update. There is nothing else to download and your servers stay where they are. If you prefer the regular interface, switch back in Settings and Pro stays on. Free users keep the interface they have.", altpro: "The Qalaa Pro home page: players, RAM, servers and alerts", altpro2: "A Minecraft server page in the Qalaa Pro interface", altpro3: "The castle gate opening to the Qalaa Pro interface",
     brand: "Qalaa", nav1: "Games", nav2: "Features", nav3: "Pricing", nav4: "FAQ", nav5: "Phone app",
     eyebrow: "Your server runs on your own PC, for free",
     ksa: "100% Saudi app, built by Saudi developers",
@@ -718,7 +771,7 @@ footer .legal a { color: var(--ink-2); text-decoration: none; } footer .legal a:
     q2: "Do I need to know how to code?", a2: "No. Everything is buttons and cards. The code editor is there if you want to go deeper, but it's optional.",
     q3: "How do friends join from their homes?", a3: "You need an open port on your router. Qalaa tries to open it with UPnP, and if that doesn't work, the AI helper walks you through the steps for your router.",
     q4: "What PC do I need?", a4: "Minecraft runs well on 4 GB of RAM for a few players. ARK: Survival Ascended needs around 16 GB or more. More players and mods need more.",
-    q5: "Which systems does it run on?", a5: "Right now Qalaa runs on Windows 10 and 11 only.",
+    q5: "Which systems does it run on?", a5: "Windows 10 and 11. There is also a Linux beta for Nobara, Fedora, CachyOS and Arch.",
     endh: "Your castle is ready to build", endp: "Download Qalaa, pick your game, and have your friends join tonight.",
     dlwin2: "Download for Windows", soon2: "Version 1.0.24 (Beta) · Windows 10 and 11. If SmartScreen warns you, click \u201CMore info\u201D then \u201CRun anyway\u201D.",
     foot: "© 2026 Qalaa. 100% Saudi app", foot2: "Game names are trademarks of their owners. Qalaa is not affiliated with them.",
